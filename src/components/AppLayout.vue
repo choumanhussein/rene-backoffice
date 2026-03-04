@@ -132,12 +132,7 @@
                   <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium">#OnTAimePapa</span>
                 </div>
               </div>
-              <div class="hidden lg:flex items-center gap-3 shrink-0">
-                <span class="animate-bounce text-2xl" style="animation-delay: 0ms">🎊</span>
-                <span class="animate-bounce text-2xl" style="animation-delay: 150ms">🥳</span>
-                <span class="animate-bounce text-2xl" style="animation-delay: 300ms">🎁</span>
-                <span class="animate-bounce text-2xl" style="animation-delay: 450ms">🍾</span>
-              </div>
+
             </div>
           </div>
         </footer>

@@ -26,10 +26,10 @@
         <table v-else class="w-full text-sm">
           <thead>
             <tr class="bg-slate-900 border-b border-slate-700">
-              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-5 py-3.5 w-14">#</th>
-              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-5 py-3.5">Nom</th>
-              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-5 py-3.5">Description</th>
-              <th class="text-right text-[11px] uppercase tracking-wider font-semibold text-slate-400 px-5 py-3.5">Prix</th>
+              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-white px-5 py-3.5 w-14">#</th>
+              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-white px-5 py-3.5">Nom</th>
+              <th class="text-left text-[11px] uppercase tracking-wider font-semibold text-white px-5 py-3.5">Description</th>
+              <th class="text-right text-[11px] uppercase tracking-wider font-semibold text-white px-5 py-3.5">Prix</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
