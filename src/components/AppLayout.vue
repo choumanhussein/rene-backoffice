@@ -27,6 +27,16 @@
               <Package class="h-4 w-4" />
               Produits
             </RouterLink>
+            <RouterLink
+              to="/sales"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
+              :class="$route.path.startsWith('/sales')
+                ? 'bg-primary text-primary-foreground'
+                : 'text-muted-foreground hover:text-foreground hover:bg-muted'"
+            >
+              <ShoppingCart class="h-4 w-4" />
+              Ventes
+            </RouterLink>
           </nav>
         </div>
 
@@ -53,7 +63,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { Users, Package, LogOut } from 'lucide-vue-next'
+import { Users, Package, ShoppingCart, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()

@@ -69,7 +69,7 @@
                 </span>
               </td>
             </tr>
-            <tr v-if="filteredCustomers.length === 0">
+            <tr v-if="customers.length === 0">
               <td colspan="5" class="px-6 py-10 text-center text-muted-foreground">
                 Aucun client trouvé.
               </td>

@@ -24,6 +24,12 @@ const routes = [
     component: () => import('@/views/ProductsView.vue'),
     meta: { requiresAuth: true },
   },
+  {
+    path: '/sales',
+    name: 'Sales',
+    component: () => import('@/views/SalesView.vue'),
+    meta: { requiresAuth: true },
+  },
 ]
 
 const router = createRouter({

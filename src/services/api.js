@@ -80,4 +80,12 @@ export const productsApi = {
   },
 }
 
+// ─── Sales ───────────────────────────────────────────────────────────────────
+
+export const salesApi = {
+  async list(page = 1) {
+    return api.get('/sales', { params: { page } })
+  },
+}
+
 export default api
