@@ -102,7 +102,7 @@
         </div>
 
         <!-- Footer anniversaire -->
-        <footer class="mx-6 mb-6 rounded-2xl bg-gradient-to-br from-violet-700 via-purple-800 to-pink-800 shadow-lg shadow-purple-900/30">
+        <footer class="mx-6 mb-6 rounded-2xl bg-gradient-to-br from-violet-50 via-pink-50 to-yellow-50 border border-pink-100 shadow-sm">
           <div class="px-6 py-5">
             <div class="flex flex-col md:flex-row items-center gap-5">
               <div class="relative shrink-0">
@@ -115,22 +115,28 @@
                 <span class="absolute -bottom-1 -right-1 text-xl animate-bounce">🎂</span>
               </div>
               <div class="flex-1 text-center md:text-left space-y-1.5">
-                <p class="text-lg font-black tracking-tight text-white">
+                <p class="text-lg font-black tracking-tight text-gray-800">
                   Joyeux Anniversaire
-                  <span class="text-white">René le Marcheur</span>
+                  <span class="bg-gradient-to-r from-violet-600 via-pink-500 to-yellow-500 text-transparent bg-clip-text">René le Marcheur</span>
                   ! 🎉
                 </p>
-                <p class="text-sm text-white/80 leading-relaxed">
+                <p class="text-sm text-gray-500 leading-relaxed">
                   T'as encore survécu une autre année sans te perdre en chemin 🗺️💀<br class="hidden md:block" />
                   On t'aime quand même (un peu) —
-                  <span class="font-bold text-white">Hussein</span> &amp;
-                  <span class="font-bold text-white">Yao</span> 🤝
+                  <span class="font-bold text-violet-600">Hussein</span> &amp;
+                  <span class="font-bold text-pink-500">Yao</span> 🤝
                 </p>
                 <div class="flex flex-wrap justify-center md:justify-start gap-1.5 pt-0.5">
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20 text-white font-medium">#LégendeDeLaMarche</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20 text-white font-medium">#UnAnDePlus</span>
-                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/20 text-white font-medium">#OnTAimePapa</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-medium">#LégendeDeLaMarche</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 font-medium">#UnAnDePlus</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium">#OnTAimePapa</span>
                 </div>
+              </div>
+              <div class="hidden lg:flex items-center gap-3 shrink-0">
+                <span class="animate-bounce text-2xl" style="animation-delay: 0ms">🎊</span>
+                <span class="animate-bounce text-2xl" style="animation-delay: 150ms">🥳</span>
+                <span class="animate-bounce text-2xl" style="animation-delay: 300ms">🎁</span>
+                <span class="animate-bounce text-2xl" style="animation-delay: 450ms">🍾</span>
               </div>
             </div>
           </div>
