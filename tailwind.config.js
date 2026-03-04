@@ -43,6 +43,17 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
+      keyframes: {
+        flicker: {
+          '0%, 100%': { opacity: '1', transform: 'scaleY(1) translateY(0)' },
+          '25%': { opacity: '0.8', transform: 'scaleY(1.1) translateY(-1px)' },
+          '50%': { opacity: '0.6', transform: 'scaleY(0.9) translateY(1px)' },
+          '75%': { opacity: '0.9', transform: 'scaleY(1.05) translateY(-0.5px)' },
+        },
+      },
+      animation: {
+        flicker: 'flicker 1.5s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

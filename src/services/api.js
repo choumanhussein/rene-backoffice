@@ -88,4 +88,12 @@ export const salesApi = {
   },
 }
 
+// ─── Groups ─────────────────────────────────────────────────────────────────
+
+export const groupsApi = {
+  async list(page = 1) {
+    return api.get('/groups', { params: { page } })
+  },
+}
+
 export default api
