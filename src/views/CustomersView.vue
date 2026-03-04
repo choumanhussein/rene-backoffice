@@ -6,7 +6,7 @@
         <div>
           <h2 class="text-xl font-bold">Clients</h2>
           <p class="text-sm text-muted-foreground mt-0.5">
-            {{ meta.total ?? '?' }} client{{ meta.total !== 1 ? 's' : '' }} au total
+            {{ meta.from }}–{{ meta.to }} affichés (page {{ meta.current_page }})
           </p>
         </div>
         <button
@@ -18,16 +18,17 @@
         </button>
       </div>
 
-      <!-- Barre de recherche -->
+      <!-- TODO: décommenter quand la route de filtre sera disponible côté API
       <div class="relative">
         <Search class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
         <input
           v-model="search"
           type="text"
-          placeholder="Rechercher par nom, email, telephone ou pays..."
+          placeholder="Rechercher par nom, email, téléphone ou pays..."
           class="w-full h-10 pl-9 pr-4 rounded-md border border-input bg-background text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         />
       </div>
+      -->
 
       <!-- Erreur -->
       <div v-if="error" class="bg-destructive/10 text-destructive text-sm rounded-md px-4 py-3 border border-destructive/20">
@@ -57,7 +58,7 @@
             </tr>
           </thead>
           <tbody class="divide-y">
-            <tr v-for="customer in filteredCustomers" :key="customer.id" class="hover:bg-muted/30 transition-colors">
+            <tr v-for="customer in customers" :key="customer.id" class="hover:bg-muted/30 transition-colors">
               <td class="px-6 py-3 font-mono text-muted-foreground text-xs">{{ customer.id }}</td>
               <td class="px-6 py-3 font-medium">{{ customer.name }}</td>
               <td class="px-4 py-3 text-muted-foreground">{{ customer.email }}</td>
@@ -70,7 +71,7 @@
             </tr>
             <tr v-if="filteredCustomers.length === 0">
               <td colspan="5" class="px-6 py-10 text-center text-muted-foreground">
-                {{ search ? `Aucun resultat pour "${search}"` : 'Aucun client trouve.' }}
+                Aucun client trouvé.
               </td>
             </tr>
           </tbody>
@@ -78,16 +79,16 @@
       </div>
 
       <!-- Pagination -->
-      <div v-if="meta.last_page > 1" class="flex items-center justify-between text-sm">
+      <div v-if="links.prev || links.next" class="flex items-center justify-between text-sm">
         <span class="text-muted-foreground">
-          Page {{ meta.current_page }} / {{ meta.last_page }} &nbsp;�E&nbsp; {{ meta.from }}?{{ meta.to }} sur {{ meta.total }}
+          Page {{ meta.current_page }} &nbsp;·&nbsp; {{ meta.from }}–{{ meta.to }} affichés
         </span>
         <div class="flex gap-2">
-          <button :disabled="meta.current_page <= 1" @click="fetchCustomers(meta.current_page - 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-            �� Precedent
+          <button :disabled="!links.prev" @click="fetchCustomers(meta.current_page - 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            ← Précédent
           </button>
-          <button :disabled="meta.current_page >= meta.last_page" @click="fetchCustomers(meta.current_page + 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
-            Suivant ��
+          <button :disabled="!links.next" @click="fetchCustomers(meta.current_page + 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+            Suivant ��
           </button>
         </div>
       </div>
@@ -96,8 +97,8 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { RefreshCw, Search } from 'lucide-vue-next'
+import { ref, onMounted } from 'vue'
+import { RefreshCw } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import { customersApi } from '@/services/api'
 import AppLayout from '@/components/AppLayout.vue'
@@ -105,21 +106,10 @@ import AppLayout from '@/components/AppLayout.vue'
 const authStore = useAuthStore()
 const customers = ref([])
 const meta = ref({})
+const links = ref({})
 const loading = ref(false)
 const error = ref(null)
-const search = ref('')
-
-const filteredCustomers = computed(() => {
-  const q = search.value.toLowerCase().trim()
-  if (!q) return customers.value
-  return customers.value.filter(
-    (c) =>
-      c.name?.toLowerCase().includes(q) ||
-      c.email?.toLowerCase().includes(q) ||
-      c.phone?.toLowerCase().includes(q) ||
-      c.country?.toLowerCase().includes(q)
-  )
-})
+// const search = ref('') // TODO: activer quand la route de filtre sera disponible
 
 async function fetchCustomers(page = 1) {
   loading.value = true
@@ -128,6 +118,7 @@ async function fetchCustomers(page = 1) {
     const { data } = await customersApi.list(page)
     customers.value = data.data
     meta.value = data.meta
+    links.value = data.links
   } catch (err) {
     error.value = err.response?.data?.message || 'Erreur lors du chargement des clients.'
   } finally {

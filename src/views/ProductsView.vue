@@ -6,7 +6,7 @@
         <div>
           <h2 class="text-xl font-bold">Produits</h2>
           <p class="text-sm text-muted-foreground mt-0.5">
-            {{ meta.total ?? '—' }} produit{{ meta.total !== 1 ? 's' : '' }} au total
+            {{ meta.from }}–{{ meta.to }} affichés (page {{ meta.current_page }})
           </p>
         </div>
         <button
@@ -64,7 +64,7 @@
           </thead>
           <tbody class="divide-y">
             <tr
-              v-for="product in filteredProducts"
+              v-for="product in products"
               :key="product.id"
               class="hover:bg-muted/30 transition-colors"
             >
@@ -80,9 +80,9 @@
               </td>
             </tr>
 
-            <tr v-if="filteredProducts.length === 0">
+            <tr v-if="products.length === 0">
               <td colspan="4" class="px-6 py-10 text-center text-muted-foreground">
-                {{ search ? `Aucun résultat pour "${search}"` : 'Aucun produit trouvé.' }}
+                Aucun produit trouvé.
               </td>
             </tr>
           </tbody>
@@ -90,25 +90,15 @@
       </div>
 
       <!-- Pagination -->
-      <div v-if="meta.last_page > 1" class="flex items-center justify-between text-sm">
+      <div v-if="links.prev || links.next" class="flex items-center justify-between text-sm">
         <span class="text-muted-foreground">
-          Page {{ meta.current_page }} / {{ meta.last_page }}
-          &nbsp;·&nbsp;
-          {{ meta.from }}–{{ meta.to }} sur {{ meta.total }}
+          Page {{ meta.current_page }} &nbsp;·&nbsp; {{ meta.from }}–{{ meta.to }} affichés
         </span>
         <div class="flex gap-2">
-          <button
-            :disabled="meta.current_page <= 1"
-            @click="fetchProducts(meta.current_page - 1)"
-            class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          >
+          <button :disabled="!links.prev" @click="fetchProducts(meta.current_page - 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
             ← Précédent
           </button>
-          <button
-            :disabled="meta.current_page >= meta.last_page"
-            @click="fetchProducts(meta.current_page + 1)"
-            class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-          >
+          <button :disabled="!links.next" @click="fetchProducts(meta.current_page + 1)" class="h-8 px-3 rounded-md border text-xs font-medium hover:bg-muted disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
             Suivant →
           </button>
         </div>
@@ -118,26 +108,17 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
-import { RefreshCw, Search } from 'lucide-vue-next'
+import { ref, onMounted } from 'vue'
+import { RefreshCw } from 'lucide-vue-next'
 import { productsApi } from '@/services/api'
 import AppLayout from '@/components/AppLayout.vue'
 
 const products = ref([])
 const meta = ref({})
+const links = ref({})
 const loading = ref(false)
 const error = ref(null)
-const search = ref('')
-
-const filteredProducts = computed(() => {
-  const q = search.value.toLowerCase().trim()
-  if (!q) return products.value
-  return products.value.filter(
-    (p) =>
-      p.name?.toLowerCase().includes(q) ||
-      p.description?.toLowerCase().includes(q)
-  )
-})
+// const search = ref('') // TODO: activer quand la route de filtre sera disponible
 
 function formatPrice(value) {
   if (value === null || value === undefined) return '—'
@@ -151,6 +132,7 @@ async function fetchProducts(page = 1) {
     const { data } = await productsApi.list(page)
     products.value = data.data
     meta.value = data.meta
+    links.value = data.links
   } catch (err) {
     error.value = err.response?.data?.message || 'Erreur lors du chargement des produits.'
   } finally {
