@@ -36,6 +36,12 @@ const routes = [
     component: () => import('@/views/GroupsView.vue'),
     meta: { requiresAuth: true },
   },
+  {
+    path: '/messages',
+    name: 'Messages',
+    component: () => import('@/views/MessagesView.vue'),
+    meta: { requiresAuth: true },
+  },
 ]
 
 const router = createRouter({

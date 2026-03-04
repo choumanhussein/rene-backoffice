@@ -95,5 +95,11 @@ export const groupsApi = {
     return api.get('/groups', { params: { page } })
   },
 }
+// ─── Messages ────────────────────────────────────────────────────────────────
 
+export const messagesApi = {
+  async list(page = 1) {
+    return api.get('/messages', { params: { page } })
+  },
+}
 export default api

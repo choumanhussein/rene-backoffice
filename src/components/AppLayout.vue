@@ -47,6 +47,16 @@
               <UsersRound class="h-4 w-4" />
               Groupes
             </RouterLink>
+            <RouterLink
+              to="/messages"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors"
+              :class="$route.path.startsWith('/messages')
+                ? 'bg-primary text-primary-foreground'
+                : 'text-muted-foreground hover:text-foreground hover:bg-muted'"
+            >
+              <Mail class="h-4 w-4" />
+              Messages
+            </RouterLink>
           </nav>
         </div>
 
@@ -70,33 +80,49 @@
     </main>
 
     <!-- Footer anniversaire -->
-    <footer class="mt-auto border-t">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col items-center gap-3">
-        <!-- Bougies animées -->
-        <div class="flex items-end gap-1.5">
-          <span v-for="(c, i) in candles" :key="i"
-            class="flex flex-col items-center"
-            :style="{ animationDelay: `${i * 0.15}s` }"
-          >
-            <span class="text-lg animate-flicker" :style="{ animationDelay: `${i * 0.2}s` }">🕯</span>
-            <span class="block w-2 rounded-sm" :class="c.color" style="height:14px"></span>
-          </span>
-        </div>
+    <footer class="mt-auto border-t bg-gradient-to-r from-violet-50 via-pink-50 to-yellow-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col md:flex-row items-center gap-6">
 
-        <!-- Message principal -->
-        <div class="text-center space-y-1">
-          <p class="text-base font-bold tracking-wide animate-pulse">
-            🎂 Joyeux Anniversaire, <span class="text-primary">René le Marcheur</span> ! 🎂
-          </p>
-          <p class="text-sm text-muted-foreground">
-            Avec tout notre amour — <span class="font-medium text-foreground">Yao</span> &amp; <span class="font-medium text-foreground">Hussein</span> ❤️
-          </p>
-        </div>
+          <!-- Photo de Rene -->
+          <div class="relative shrink-0">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-br from-pink-400 via-yellow-400 to-purple-500 blur-md opacity-60 scale-110"></div>
+            <img
+              src="/rene.png"
+              alt="René le Marcheur"
+              class="relative w-24 h-24 rounded-full object-cover border-4 border-white shadow-xl"
+            />
+            <span class="absolute -bottom-1 -right-1 text-2xl animate-bounce">🎂</span>
+          </div>
 
-        <!-- Confettis texte -->
-        <p class="text-xs text-muted-foreground tracking-widest uppercase">
-          ✨ Que cette année soit remplie de succès ✨
-        </p>
+          <!-- Message -->
+          <div class="flex-1 text-center md:text-left space-y-2">
+            <p class="text-xl font-black tracking-tight">
+              Joyeux Anniversaire
+              <span class="bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 bg-clip-text text-transparent">
+                René le Marcheur
+              </span>
+              ! 🎉
+            </p>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              T'as encore survécu une autre année sans te perdre en chemin 🗺️💀<br class="hidden md:block" />
+              On t'aime quand même (un peu) — <span class="font-bold text-gray-800">Yao</span> &amp; <span class="font-bold text-gray-800">Hussein</span> 🤝
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
+              <span class="text-xs px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-medium">#LégendeDeLaMarche</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 font-medium">#UnAnDePlus</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium">#OnTAimePapa</span>
+            </div>
+          </div>
+
+          <!-- Emojis anim​és -->
+          <div class="hidden lg:flex flex-col items-center gap-1 text-2xl">
+            <span class="animate-bounce" style="animation-delay:0s">🎊</span>
+            <span class="animate-bounce" style="animation-delay:0.2s">🥳</span>
+            <span class="animate-bounce" style="animation-delay:0.4s">🎁</span>
+            <span class="animate-bounce" style="animation-delay:0.6s">🍾</span>
+          </div>
+        </div>
       </div>
     </footer>
   </div>
@@ -104,21 +130,11 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { Users, Package, ShoppingCart, UsersRound, LogOut } from 'lucide-vue-next'
+import { Users, Package, ShoppingCart, UsersRound, Mail, LogOut } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
 const router = useRouter()
-
-const candles = [
-  { color: 'bg-red-400' },
-  { color: 'bg-yellow-400' },
-  { color: 'bg-green-400' },
-  { color: 'bg-blue-400' },
-  { color: 'bg-purple-400' },
-  { color: 'bg-pink-400' },
-  { color: 'bg-orange-400' },
-]
 
 async function handleLogout() {
   await authStore.logout()
