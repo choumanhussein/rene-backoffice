@@ -50,9 +50,19 @@ export default {
           '50%': { opacity: '0.6', transform: 'scaleY(0.9) translateY(1px)' },
           '75%': { opacity: '0.9', transform: 'scaleY(1.05) translateY(-0.5px)' },
         },
+        'fade-in': {
+          from: { opacity: '0', transform: 'translateY(10px)' },
+          to:   { opacity: '1', transform: 'translateY(0)' },
+        },
+        'slide-in': {
+          from: { opacity: '0', transform: 'translateX(-8px)' },
+          to:   { opacity: '1', transform: 'translateX(0)' },
+        },
       },
       animation: {
-        flicker: 'flicker 1.5s ease-in-out infinite',
+        flicker:   'flicker 1.5s ease-in-out infinite',
+        'fade-in': 'fade-in 0.25s ease-out both',
+        'slide-in': 'slide-in 0.2s ease-out both',
       },
     },
   },
