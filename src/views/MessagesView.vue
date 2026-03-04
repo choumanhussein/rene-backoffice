@@ -41,11 +41,13 @@
             </thead>
             <tbody>
               <!-- Skeleton -->
-              <tr v-if="loading" v-for="n in 8" :key="`sk-${n}`" class="border-t">
-                <td v-for="c in 6" :key="c" class="px-4 py-3">
-                  <div class="h-4 bg-muted rounded animate-pulse" :style="{ width: c === 3 ? '80%' : c === 2 ? '60%' : '40%' }"></div>
-                </td>
-              </tr>
+              <template v-if="loading">
+                <tr v-for="n in 8" :key="`sk-${n}`" class="border-t">
+                  <td v-for="c in 6" :key="c" class="px-4 py-3">
+                    <div class="h-4 bg-muted rounded animate-pulse" :style="{ width: c === 3 ? '80%' : c === 2 ? '60%' : '40%' }"></div>
+                  </td>
+                </tr>
+              </template>
 
               <!-- Empty -->
               <tr v-else-if="messages.length === 0">
@@ -58,8 +60,8 @@
               </tr>
 
               <!-- Rows -->
+              <template v-else>
               <tr
-                v-else
                 v-for="msg in messages"
                 :key="msg.id"
                 class="border-t hover:bg-muted/30 transition-colors"
@@ -71,28 +73,31 @@
                 </td>
                 <td class="px-4 py-3">
                   <div class="flex flex-wrap gap-1">
-                    <span
-                      v-if="msg.channels?.length"
-                      v-for="ch in msg.channels"
-                      :key="ch"
-                      class="inline-flex text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium"
-                    >{{ ch }}</span>
+                    <template v-if="msg.channels?.length">
+                      <span
+                        v-for="ch in msg.channels"
+                        :key="ch"
+                        class="inline-flex text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-medium"
+                      >{{ ch }}</span>
+                    </template>
                     <span v-else class="text-xs text-muted-foreground">—</span>
                   </div>
                 </td>
                 <td class="px-4 py-3">
                   <div class="flex flex-wrap gap-1">
-                    <span
-                      v-if="msg.groups?.length"
-                      v-for="gr in msg.groups"
-                      :key="gr"
-                      class="inline-flex text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium"
-                    >{{ gr }}</span>
+                    <template v-if="msg.groups?.length">
+                      <span
+                        v-for="gr in msg.groups"
+                        :key="gr"
+                        class="inline-flex text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 font-medium"
+                      >{{ gr }}</span>
+                    </template>
                     <span v-else class="text-xs text-muted-foreground">—</span>
                   </div>
                 </td>
                 <td class="px-4 py-3 text-sm text-muted-foreground whitespace-nowrap">{{ formatDate(msg.send_at) }}</td>
               </tr>
+              </template>
             </tbody>
           </table>
         </div>
