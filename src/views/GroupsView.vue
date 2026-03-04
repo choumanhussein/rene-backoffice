@@ -48,18 +48,16 @@
             <tr class="border-b bg-muted/50">
               <th class="text-left font-medium text-muted-foreground px-6 py-3 w-16">#</th>
               <th class="text-left font-medium text-muted-foreground px-6 py-3">Nom</th>
-              <th v-for="key in extraKeys" :key="key" class="text-left font-medium text-muted-foreground px-4 py-3 capitalize">
-                {{ key }}
-              </th>
+              <th class="text-left font-medium text-muted-foreground px-4 py-3">Créé le</th>
+              <th class="text-left font-medium text-muted-foreground px-4 py-3">Modifié le</th>
             </tr>
           </thead>
           <tbody class="divide-y">
             <tr v-for="group in groups" :key="group.id" class="hover:bg-muted/30 transition-colors">
               <td class="px-6 py-3 font-mono text-muted-foreground text-xs">{{ group.id }}</td>
               <td class="px-6 py-3 font-medium">{{ group.name ?? '—' }}</td>
-              <td v-for="key in extraKeys" :key="key" class="px-4 py-3 text-muted-foreground">
-                {{ group[key] ?? '—' }}
-              </td>
+              <td class="px-4 py-3 text-muted-foreground whitespace-nowrap">{{ formatDate(group.created_at) }}</td>
+              <td class="px-4 py-3 text-muted-foreground whitespace-nowrap">{{ formatDate(group.updated_at) }}</td>
             </tr>
           </tbody>
         </table>
@@ -84,7 +82,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, onMounted } from 'vue'
 import { RefreshCw, UsersRound } from 'lucide-vue-next'
 import { groupsApi } from '@/services/api'
 import AppLayout from '@/components/AppLayout.vue'
@@ -95,11 +93,13 @@ const links = ref({})
 const loading = ref(false)
 const error = ref(null)
 
-// Colonnes dynamiques : tout sauf id et name
-const extraKeys = computed(() => {
-  if (!groups.value.length) return []
-  return Object.keys(groups.value[0]).filter((k) => k !== 'id' && k !== 'name')
-})
+function formatDate(dateStr) {
+  if (!dateStr) return '—'
+  return new Intl.DateTimeFormat('fr-FR', {
+    day: '2-digit', month: 'short', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  }).format(new Date(dateStr))
+}
 
 async function fetchGroups(page = 1) {
   loading.value = true

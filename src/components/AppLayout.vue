@@ -106,7 +106,7 @@
             </p>
             <p class="text-sm text-gray-600 leading-relaxed">
               T'as encore survécu une autre année sans te perdre en chemin 🗺️💀<br class="hidden md:block" />
-              On t'aime quand même (un peu) — <span class="font-bold text-gray-800">Yao</span> &amp; <span class="font-bold text-gray-800">Hussein</span> 🤝
+              On t'aime quand même (un peu) — <span class="font-bold text-gray-800">Hussein</span> &amp; <span class="font-bold text-gray-800">Yao</span> 🤝
             </p>
             <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-1">
               <span class="text-xs px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 font-medium">#LégendeDeLaMarche</span>
@@ -115,13 +115,7 @@
             </div>
           </div>
 
-          <!-- Emojis anim​és -->
-          <div class="hidden lg:flex flex-col items-center gap-1 text-2xl">
-            <span class="animate-bounce" style="animation-delay:0s">🎊</span>
-            <span class="animate-bounce" style="animation-delay:0.2s">🥳</span>
-            <span class="animate-bounce" style="animation-delay:0.4s">🎁</span>
-            <span class="animate-bounce" style="animation-delay:0.6s">🍾</span>
-          </div>
+
         </div>
       </div>
     </footer>
