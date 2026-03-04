@@ -7,11 +7,6 @@
           <h1 class="text-2xl font-bold text-slate-900">Clients</h1>
           <p class="text-sm text-slate-500 mt-1">{{ meta.from }}–{{ meta.to }} résultats · page {{ meta.current_page }}</p>
         </div>
-        <button @click="fetchCustomers(meta.current_page)"
-          class="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-violet-200/60">
-          <RefreshCw :class="['h-4 w-4', loading && 'animate-spin']" />
-          Actualiser
-        </button>
       </div>
 
       <!-- TODO: décommenter quand la route de filtre sera disponible côté API
@@ -93,7 +88,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { RefreshCw, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 import { customersApi } from '@/services/api'
 import AppLayout from '@/components/AppLayout.vue'

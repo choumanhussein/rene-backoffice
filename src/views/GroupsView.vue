@@ -10,11 +10,6 @@
             <span v-else-if="!loading">Aucun groupe disponible</span>
           </p>
         </div>
-        <button @click="fetchGroups(meta.current_page || 1)"
-          class="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-violet-200/60">
-          <RefreshCw :class="['h-4 w-4', loading && 'animate-spin']" />
-          Actualiser
-        </button>
       </div>
 
       <!-- Erreur -->
@@ -79,7 +74,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { RefreshCw, UsersRound, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { UsersRound, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { groupsApi } from '@/services/api'
 import AppLayout from '@/components/AppLayout.vue'
 

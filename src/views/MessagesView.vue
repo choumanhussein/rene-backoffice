@@ -3,16 +3,9 @@
     <div class="space-y-6">
 
       <!-- Header -->
-      <div class="flex items-center justify-between pb-1">
-        <div>
-          <h1 class="text-2xl font-bold text-slate-900">Messages</h1>
-          <p v-if="meta" class="text-sm text-slate-500 mt-1">{{ meta.from }}–{{ meta.to }} résultats · page {{ meta.current_page }}</p>
-        </div>
-        <button @click="load(meta?.current_page ?? 1)" :disabled="loading"
-          class="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-sm font-semibold transition-colors shadow-sm shadow-violet-200/60 disabled:opacity-60">
-          <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': loading }" />
-          Actualiser
-        </button>
+      <div class="pb-1">
+        <h1 class="text-2xl font-bold text-slate-900">Messages</h1>
+        <p v-if="meta" class="text-sm text-slate-500 mt-1">{{ meta.from }}–{{ meta.to }} résultats · page {{ meta.current_page }}</p>
       </div>
 
       <!-- Error -->
@@ -110,7 +103,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { Mail, RefreshCw, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { Mail, ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import AppLayout from '@/components/AppLayout.vue'
 import { messagesApi } from '@/services/api'
 
