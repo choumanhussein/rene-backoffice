@@ -50,8 +50,8 @@
       <!-- Separator -->
       <div class="mx-5 border-t border-white/[0.05] mt-2" />
 
-      <!-- René card -->
-      <div class="px-4 pt-3 pb-2">
+      <!-- René card + Logout -->
+      <div class="px-4 py-4">
         <div class="rounded-xl bg-gradient-to-br from-violet-500/20 via-pink-500/10 to-transparent border border-violet-500/20 p-3">
           <div class="flex items-center gap-2.5">
             <div class="relative shrink-0">
@@ -62,29 +62,19 @@
               />
               <span class="absolute -bottom-0.5 -right-0.5 text-xs leading-none">🎂</span>
             </div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <p class="text-xs font-semibold text-white truncate">René le Marcheur</p>
               <p class="text-[10px] text-slate-400 truncate">Joyeux anniversaire 🎉</p>
             </div>
+            <button
+              @click="handleLogout"
+              title="Déconnexion"
+              class="p-1.5 rounded-md text-slate-500 hover:text-red-400 hover:bg-white/10 transition-all duration-150 shrink-0"
+            >
+              <LogOut class="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
-      </div>
-
-      <!-- User + Logout -->
-      <div class="px-4 pb-5 pt-2 flex items-center justify-between">
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center shrink-0">
-            <User class="h-3 w-3 text-slate-300" />
-          </div>
-          <span class="text-xs text-slate-400 truncate">{{ authStore.user?.name || authStore.user?.email }}</span>
-        </div>
-        <button
-          @click="handleLogout"
-          title="Déconnexion"
-          class="p-1.5 rounded-md text-slate-500 hover:text-white hover:bg-white/10 transition-all duration-150 shrink-0"
-        >
-          <LogOut class="h-3.5 w-3.5" />
-        </button>
       </div>
     </aside>
 
@@ -159,7 +149,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { Users, Package, ShoppingCart, UsersRound, Mail, LogOut, LayoutDashboard, ChevronRight, User } from 'lucide-vue-next'
+import { Users, Package, ShoppingCart, UsersRound, Mail, LogOut, LayoutDashboard, ChevronRight } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
