@@ -3,10 +3,99 @@
     <div class="space-y-6">
 
       <!-- Header -->
-      <div class="pb-1">
-        <h1 class="text-2xl font-bold text-slate-900">Messages</h1>
-        <p v-if="meta" class="text-sm text-slate-500 mt-1">{{ meta.from }}–{{ meta.to }} résultats · page {{ meta.current_page }}</p>
+      <div class="flex items-center justify-between pb-1">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Messages</h1>
+          <p v-if="meta" class="text-sm text-slate-500 mt-1">{{ meta.from }}–{{ meta.to }} résultats · page {{ meta.current_page }}</p>
+        </div>
+        <button @click="openModal"
+          class="h-9 px-4 inline-flex items-center gap-2 rounded-lg bg-violet-600 hover:bg-violet-700 text-sm font-semibold text-white transition-all shadow-sm">
+          <Plus class="h-4 w-4" /> Nouveau message
+        </button>
       </div>
+
+      <!-- Creation Modal -->
+      <Teleport to="body">
+        <div v-if="showModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div class="absolute inset-0 bg-black/50" @click="closeModal" />
+          <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="text-lg font-bold text-slate-900">Nouveau message</h2>
+              <button @click="closeModal" class="text-slate-400 hover:text-slate-600 transition-colors">
+                <X class="h-5 w-5" />
+              </button>
+            </div>
+
+            <form @submit.prevent="submitMessage" class="px-6 py-5 space-y-5">
+              <!-- Form error -->
+              <div v-if="formError" class="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">{{ formError }}</div>
+
+              <!-- Title -->
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold text-slate-700">Titre <span class="text-red-500">*</span></label>
+                <input v-model="form.title" type="text" required placeholder="Ex: Promotion Weekend"
+                  class="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent" />
+              </div>
+
+              <!-- Content -->
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold text-slate-700">Contenu <span class="text-red-500">*</span></label>
+                <textarea v-model="form.content" required rows="4" placeholder="Corps du message..."
+                  class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent" />
+              </div>
+
+              <!-- Channels -->
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold text-slate-700">Canaux <span class="text-red-500">*</span></label>
+                <div class="flex flex-wrap gap-3">
+                  <label v-for="ch in availableChannels" :key="ch"
+                    class="flex items-center gap-2 cursor-pointer select-none text-sm text-slate-700">
+                    <input type="checkbox" :value="ch" v-model="form.channels"
+                      class="rounded border-slate-300 text-violet-600 focus:ring-violet-500" />
+                    {{ ch }}
+                  </label>
+                </div>
+                <p v-if="form.channels.length === 0 && formSubmitted" class="text-xs text-red-500">Sélectionnez au moins un canal.</p>
+              </div>
+
+              <!-- Groups -->
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold text-slate-700">Groupes <span class="text-red-500">*</span></label>
+                <div v-if="groupsLoading" class="text-sm text-slate-400 animate-pulse">Chargement des groupes…</div>
+                <div v-else class="max-h-40 overflow-y-auto rounded-lg border border-slate-200 divide-y divide-slate-100">
+                  <label v-for="g in allGroups" :key="g.id"
+                    class="flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-violet-50 transition-colors select-none text-sm text-slate-700">
+                    <input type="checkbox" :value="g.id" v-model="form.groups"
+                      class="rounded border-slate-300 text-violet-600 focus:ring-violet-500" />
+                    {{ g.name }}
+                  </label>
+                </div>
+                <p v-if="form.groups.length === 0 && formSubmitted" class="text-xs text-red-500">Sélectionnez au moins un groupe.</p>
+              </div>
+
+              <!-- Send at (optional) -->
+              <div class="space-y-1.5">
+                <label class="block text-sm font-semibold text-slate-700">Date d'envoi <span class="text-slate-400 font-normal">(optionnel)</span></label>
+                <input v-model="form.send_at" type="datetime-local"
+                  class="w-full h-10 px-3 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent" />
+              </div>
+
+              <!-- Actions -->
+              <div class="flex justify-end gap-3 pt-2">
+                <button type="button" @click="closeModal"
+                  class="h-9 px-4 rounded-lg border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                  Annuler
+                </button>
+                <button type="submit" :disabled="formLoading"
+                  class="h-9 px-5 rounded-lg bg-violet-600 hover:bg-violet-700 text-sm font-semibold text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm">
+                  <span v-if="formLoading">Envoi…</span>
+                  <span v-else>Envoyer</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </Teleport>
 
       <!-- Error -->
       <div v-if="error" class="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">{{ error }}</div>
@@ -103,9 +192,9 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { Mail, ChevronLeft, ChevronRight } from 'lucide-vue-next'
+import { Mail, ChevronLeft, ChevronRight, Plus, X } from 'lucide-vue-next'
 import AppLayout from '@/components/AppLayout.vue'
-import { messagesApi } from '@/services/api'
+import { messagesApi, groupsApi } from '@/services/api'
 
 const messages = ref([])
 const links    = ref(null)
@@ -113,6 +202,79 @@ const meta     = ref(null)
 const loading  = ref(false)
 const error    = ref(null)
 
+// ─── Modal state ────────────────────────────────────────────────────────────
+const showModal     = ref(false)
+const formLoading   = ref(false)
+const formError     = ref(null)
+const formSubmitted = ref(false)
+
+const availableChannels = ['email', 'whatsapp', 'sms']
+
+const defaultForm = () => ({ title: '', content: '', channels: [], groups: [], send_at: '' })
+const form = ref(defaultForm())
+
+// Groups for the picker
+const allGroups    = ref([])
+const groupsLoading = ref(false)
+let groupsLoaded   = false
+
+async function loadAllGroups() {
+  if (groupsLoaded) return
+  groupsLoading.value = true
+  try {
+    let page = 1
+    let hasMore = true
+    while (hasMore) {
+      const res = await groupsApi.list(page)
+      allGroups.value.push(...(res.data.data ?? []))
+      hasMore = !!res.data.links?.next
+      page++
+    }
+    groupsLoaded = true
+  } finally {
+    groupsLoading.value = false
+  }
+}
+
+function openModal() {
+  form.value = defaultForm()
+  formError.value = null
+  formSubmitted.value = false
+  showModal.value = true
+  loadAllGroups()
+}
+
+function closeModal() {
+  showModal.value = false
+}
+
+async function submitMessage() {
+  formSubmitted.value = true
+  if (!form.value.channels.length || !form.value.groups.length) return
+
+  formLoading.value = true
+  formError.value = null
+  try {
+    const payload = {
+      title: form.value.title,
+      content: form.value.content,
+      channels: form.value.channels,
+      groups: form.value.groups,
+    }
+    if (form.value.send_at) {
+      payload.send_at = new Date(form.value.send_at).toISOString()
+    }
+    await messagesApi.create(payload)
+    closeModal()
+    load(1)
+  } catch (e) {
+    formError.value = e.response?.data?.message ?? 'Erreur lors de l\'envoi du message.'
+  } finally {
+    formLoading.value = false
+  }
+}
+
+// ─── List ────────────────────────────────────────────────────────────────────
 async function load(page = 1) {
   loading.value = true
   error.value   = null
